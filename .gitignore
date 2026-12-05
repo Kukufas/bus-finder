@@ -1,0 +1,5 @@
+venv/
+.env
+*.sqlite
+scraper/raw_pdfs/*.pdf
+__pycache__/

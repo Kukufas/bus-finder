@@ -1,0 +1,364 @@
+{
+  "routes": [
+    {
+      "line_number": "S4",
+      "valid_from": "2025-10-06",
+      "day_type": "workday",
+      "direction": "SKAWINA OS. WILLOWE - SKAWINA CMENTARZ - SKAWINA SCK - KOPANKA OFIAR KATYNIA",
+      "stops": [
+        "Skawina Osiedle Willowe (01)",
+        "Skawina Os. Radziszowskie (02)",
+        "Skawina Radziszowska (02)",
+        "Skawina Centrum Sportowe (01)",
+        "Skawina Ajka (02)",
+        "Skawina Cmentarz (01)",
+        "Skawina Rynek (01)",
+        "Skawina Mickiewicza Szkoła (02)",
+        "Skawina SCK (02)",
+        "Skawina Kolejowa (01)",
+        "Skawina Przemysłowa (01)",
+        "Skawina Chmielka (01)",
+        "Skawina Pileckiego (02)",
+        "Kopanka Ofiar Katynia (01)"
+      ],
+      "trips": [
+        {
+          "course_number": "S4-1",
+          "variant_symbol": null,
+          "variant_description": null,
+          "times": [
+            "05:25",
+            "05:26",
+            "05:28",
+            "05:29",
+            "05:30",
+            "05:32",
+            "05:33",
+            "05:34",
+            "05:35",
+            "05:36",
+            "05:38",
+            "05:39",
+            "05:44",
+            "05:45"
+          ]
+        },
+        {
+          "course_number": "S4-3",
+          "variant_symbol": null,
+          "variant_description": null,
+          "times": [
+            "07:05",
+            "07:06",
+            "07:08",
+            "07:09",
+            "07:10",
+            "07:12",
+            "07:13",
+            "07:14",
+            "07:15",
+            "07:16",
+            "07:18",
+            "07:19",
+            "07:24",
+            "07:25"
+          ]
+        },
+        {
+          "course_number": "S4-5",
+          "variant_symbol": null,
+          "variant_description": null,
+          "times": [
+            "08:20",
+            "08:21",
+            "08:23",
+            "08:24",
+            "08:25",
+            "08:27",
+            "08:28",
+            "08:29",
+            "08:30",
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "course_number": "S4-7",
+          "variant_symbol": "x",
+          "variant_description": "kurs skrócony do Skawina SCK",
+          "times": [
+            "13:20",
+            "13:21",
+            "13:23",
+            "13:24",
+            "13:25",
+            "13:27",
+            "13:28",
+            "13:29",
+            "13:30",
+            "13:31",
+            "13:33",
+            "13:34",
+            "13:39",
+            "13:40"
+          ]
+        },
+        {
+          "course_number": "S4-9",
+          "variant_symbol": null,
+          "variant_description": null,
+          "times": [
+            "14:50",
+            "14:51",
+            "14:53",
+            "14:54",
+            "14:55",
+            "14:57",
+            "14:58",
+            "14:59",
+            "15:00",
+            "15:01",
+            "15:03",
+            "15:04",
+            "15:09",
+            "15:10"
+          ]
+        },
+        {
+          "course_number": "S4-11",
+          "variant_symbol": null,
+          "variant_description": null,
+          "times": [
+            "15:40",
+            "15:41",
+            "15:43",
+            "15:44",
+            "15:45",
+            "15:47",
+            "15:48",
+            "15:49",
+            "15:50",
+            "15:51",
+            "15:53",
+            "15:54",
+            "15:59",
+            "16:00"
+          ]
+        }
+      ]
+    },
+    {
+      "line_number": "S4",
+      "valid_from": "2025-10-06",
+      "day_type": "workday",
+      "direction": "KOPANKA OFIAR KATYNIA - SKAWINA SCK - SKAWINA CMENTARZ - SKAWINA OS. WILLOWE",
+      "stops": [
+        "Kopanka Ofiar Katynia (01)",
+        "Skawina Pileckiego (01)",
+        "Skawina Chmielka (03)",
+        "Skawina Przemysłowa (02)",
+        "Skawina Kolejowa (02)",
+        "Skawina SCK (01)",
+        "Skawina Mickiewicza Szkoła (01)",
+        "Skawina Rynek (02)",
+        "Skawina Cmentarz (02)",
+        "Skawina Popiełuszki (02)",
+        "Skawina Ajka (01)",
+        "Skawina Centrum Sportowe (02)",
+        "Skawina Radziszowska (01)",
+        "Skawina Groble (02)",
+        "Skawina Os. Radziszowskie (01)",
+        "Skawina Osiedle Willowe (01)"
+      ],
+      "trips": [
+        {
+          "course_number": "S4-2",
+          "variant_symbol": null,
+          "variant_description": null,
+          "times": [
+            "06:13",
+            "06:15",
+            "06:21",
+            "06:22",
+            "06:24",
+            "06:25",
+            "06:26",
+            "06:27",
+            "06:28",
+            "06:29",
+            "06:30",
+            "06:31",
+            "06:32",
+            "06:33",
+            "06:34",
+            "06:35"
+          ]
+        },
+        {
+          "course_number": "S4-4",
+          "variant_symbol": null,
+          "variant_description": null,
+          "times": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            "07:55",
+            "07:56",
+            "07:57",
+            "07:58",
+            "07:59",
+            "08:00",
+            "08:01",
+            "08:02",
+            "08:03",
+            "08:04",
+            "08:05"
+          ]
+        },
+        {
+          "course_number": "S4-6",
+          "variant_symbol": null,
+          "variant_description": null,
+          "times": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            "11:25",
+            "11:26",
+            "11:27",
+            "11:28",
+            "11:29",
+            "11:30",
+            "11:31",
+            "11:32",
+            "11:33",
+            "11:34",
+            "11:35"
+          ]
+        },
+        {
+          "course_number": "S4-8",
+          "variant_symbol": null,
+          "variant_description": null,
+          "times": [
+            "14:13",
+            "14:15",
+            "14:21",
+            "14:22",
+            "14:24",
+            "14:25",
+            "14:26",
+            "14:27",
+            "14:28",
+            "14:29",
+            "14:30",
+            "14:31",
+            "14:32",
+            "14:33",
+            "14:34",
+            "14:35"
+          ]
+        },
+        {
+          "course_number": "S4-10",
+          "variant_symbol": null,
+          "variant_description": null,
+          "times": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            "15:25",
+            "15:26",
+            "15:27",
+            "15:28",
+            "15:29",
+            "15:30",
+            "15:31",
+            "15:32",
+            "15:33",
+            "15:34",
+            "15:35"
+          ]
+        },
+        {
+          "course_number": "S4-12",
+          "variant_symbol": null,
+          "variant_description": null,
+          "times": [
+            "16:13",
+            "16:15",
+            "16:21",
+            "16:22",
+            "16:24",
+            "16:25",
+            "16:26",
+            "16:27",
+            "16:28",
+            "16:29",
+            "16:30",
+            "16:31",
+            "16:32",
+            "16:33",
+            "16:34",
+            "16:35"
+          ]
+        },
+        {
+          "course_number": "S4-14",
+          "variant_symbol": null,
+          "variant_description": null,
+          "times": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            "18:25",
+            "18:26",
+            "18:27",
+            "18:28",
+            "18:29",
+            "18:30",
+            "18:31",
+            "18:32",
+            "18:33",
+            "18:34",
+            "18:35"
+          ]
+        },
+        {
+          "course_number": "S4-16",
+          "variant_symbol": null,
+          "variant_description": null,
+          "times": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            "19:00",
+            "19:01",
+            "19:02",
+            "19:03",
+            "19:04",
+            "19:05",
+            "19:06",
+            "19:07",
+            "19:08",
+            "19:09",
+            "19:10"
+          ]
+        }
+      ]
+    }
+  ]
+}
