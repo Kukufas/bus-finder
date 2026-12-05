@@ -2,7 +2,7 @@
   "name": "Skawina Bus Finder",
   "short_name": "Busy Skawina",
   "description": "Wyszukiwarka połączeń Skawińskiej Komunikacji Gminnej",
-  "start_url": "/index.html",
+  "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f4f6f9",
   "theme_color": "#0f4c81",

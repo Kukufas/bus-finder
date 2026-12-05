@@ -4,7 +4,7 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DB_PATH = PROJECT_ROOT / "database.sqlite"
-OUT_PATH = PROJECT_ROOT / "frontend" / "timetable.json"
+OUT_PATH = PROJECT_ROOT / "timetable.json"
 
 
 def export_for_web() -> None:

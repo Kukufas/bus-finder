@@ -3,29 +3,75 @@ import json
 import re
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urljoin
+
 import requests
 from bs4 import BeautifulSoup
- 
 
 BASE_DIR = Path(__file__).resolve().parent
 RAW_PDFS_DIR = BASE_DIR / "raw_pdfs"
-SOURCES_FILE = BASE_DIR / "sources.json"
 STATE_FILE = BASE_DIR / "sync_state.json"
 
+INDEX_URL = "https://www.skg-skawina.pl/rozklady-jazdy"
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+    )
+}
 
-def discover_links_from_municipality_page(page_url: str) -> dict[str, str]:
-    html = requests.get(page_url, timeout=20).text
-    soup = BeautifulSoup(html, "html.parser")
-    discovered = {}
 
+def discover_line_subpages(index_url: str = INDEX_URL) -> dict[str, str]:
+    """Pobiera ze strony głównej rozkładów adresy podstron dla poszczególnych linii (S1–S11)."""
+    response = requests.get(index_url, headers=HEADERS, timeout=20)
+    response.raise_for_status()
+    soup = BeautifulSoup(response.text, "html.parser")
+
+    subpages: dict[str, str] = {}
     for link in soup.find_all("a", href=True):
-        href = link["href"]
-        text = link.get_text(" ", strip=True)
-        if "drive.google.com" in href:
-            match = re.search(r"\b(S\d+)\b", text, re.IGNORECASE)
-            if match:
-                line_code = match.group(1).upper()
-                discovered[line_code] = href
+        full_url = urljoin(index_url, link["href"].strip())
+        match = re.search(r"/rozklady-jazdy/(s\d+)(?:-[^/?#]+)?/?$", full_url, re.IGNORECASE)
+        if match:
+            line_code = match.group(1).upper()
+            if line_code not in subpages:
+                subpages[line_code] = full_url
+
+    return dict(sorted(subpages.items(), key=lambda item: int(item[0][1:])))
+
+
+def extract_drive_url_from_subpage(subpage_url: str) -> str | None:
+    """Szuka linku Google Drive w odnośnikach <a> lub osadzonym podglądzie <iframe> na podstronie linii."""
+    response = requests.get(subpage_url, headers=HEADERS, timeout=20)
+    response.raise_for_status()
+    soup = BeautifulSoup(response.text, "html.parser")
+
+    for tag in soup.find_all("a", href=True):
+        if "drive.google.com" in tag["href"]:
+            return tag["href"].strip()
+
+    for iframe in soup.find_all("iframe", src=True):
+        if "drive.google.com" in iframe["src"]:
+            return iframe["src"].strip()
+
+    return None
+
+
+def discover_all_sources() -> dict[str, str]:
+    """Łączy oba kroki: znajduje podstrony linii i wyciąga z nich linki do Google Drive."""
+    subpages = discover_line_subpages(INDEX_URL)
+    if not subpages:
+        raise RuntimeError(f"Nie znaleziono żadnych podstron linii na {INDEX_URL}")
+
+    discovered: dict[str, str] = {}
+    for line_code, subpage_url in subpages.items():
+        try:
+            drive_url = extract_drive_url_from_subpage(subpage_url)
+            if drive_url:
+                discovered[line_code] = drive_url
+            else:
+                print(f"[UWAGA] Brak linku Google Drive na podstronie {subpage_url}")
+        except Exception as exc:
+            print(f"[BŁĄD] Nie udało się odczytać podstrony {subpage_url}: {exc}")
 
     return discovered
 
@@ -58,14 +104,14 @@ def save_state(state: dict) -> None:
 
 def download_gdrive_pdf(file_id: str, output_path: Path) -> bytes:
     download_url = f"https://drive.google.com/uc?export=download&id={file_id}"
-    response = requests.get(download_url, timeout=30)
+    response = requests.get(download_url, headers=HEADERS, timeout=30)
     response.raise_for_status()
 
     content = response.content
     if not content.startswith(b"%PDF"):
         raise RuntimeError(
             f"Pobrany plik (ID: {file_id}) nie jest poprawnym PDF-em. "
-            "Sprawdź, czy plik na Google Drive ma ustawiony dostęp publiczny ('Każdy, kto ma link')."
+            "Sprawdź uprawnienia udostępniania pliku na Google Drive."
         )
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -74,10 +120,7 @@ def download_gdrive_pdf(file_id: str, output_path: Path) -> bytes:
 
 
 def check_for_updates() -> list[dict]:
-    if not SOURCES_FILE.exists():
-        raise FileNotFoundError(f"Brak pliku konfiguracyjnego: {SOURCES_FILE}")
-
-    sources: dict[str, str] = json.loads(SOURCES_FILE.read_text(encoding="utf-8"))
+    sources = discover_all_sources()
     state = load_state()
     changed_files = []
 
